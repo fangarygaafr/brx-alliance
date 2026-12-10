@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>United Economic Alliance (BRX) | Official Website</title>
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: #131a2a;
+            --gold: #f5b041;
+            --gold-hover: #d68910;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        header {
+            background: rgba(11, 15, 25, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--gold);
+        }
+        .hero {
+            text-align: center;
+            padding: 5rem 5% 4rem;
+            max-width: 900px;
+            margin: auto;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(245, 176, 65, 0.15);
+            color: var(--gold);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(245, 176, 65, 0.3);
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 2.2rem;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.85rem 1.8rem;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+            display: inline-block;
+        }
+        .btn-primary {
+            background-color: var(--gold);
+            color: #0b0f19;
+        }
+        .btn-primary:hover {
+            background-color: var(--gold-hover);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 3rem 5%;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            color: var(--gold);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.8rem;
+        }
+        .card h3 {
+            color: var(--gold);
+            margin-bottom: 0.8rem;
+            font-size: 1.15rem;
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .contract-box {
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+        .address-display {
+            background: var(--bg-dark);
+            padding: 0.9rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.95rem;
+            color: var(--gold);
+            margin: 1rem auto;
+            max-width: 600px;
+            word-break: break-all;
+            border: 1px solid var(--border-color);
+        }
+        .tokenomics-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .tokenomics-table th, .tokenomics-table td {
+            padding: 1rem 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .tokenomics-table th {
+            background: rgba(245, 176, 65, 0.1);
+            color: var(--gold);
+        }
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 2.5rem 5%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 3rem;
+        }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">BRX | United Economic Alliance</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#specs">Specifications</a>
+            <a href="#tokenomics">Tokenomics</a>
+            <a href="#roadmap">Roadmap</a>
+        </nav>
+    </header>
+
+    <section id="about" class="hero">
+        <span class="badge">ERC-20 / EVM Compatible • Fixed Supply</span>
+        <h1>United Economic Alliance (BRX)</h1>
+        <p>A decentralized digital asset engineered for fast, low-cost global value transfer, backed by a verified, fixed-supply smart contract with built-in deflationary burn mechanics.</p>
+        <div class="btn-group">
+            <a href="BRX_Whitepaper_v1.pdf" target="_blank" class="btn btn-primary">Download Whitepaper (PDF)</a>
+            <a href="#contract" class="btn btn-outline">Smart Contract Info</a>
+        </div>
+    </section>
+
+    <section id="specs" class="container">
+        <h2 class="section-title">Technical Specifications</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Token Name &amp; Symbol</h3>
+                <p><strong>United Economic Alliance</strong><br>Ticker Symbol: <strong>BRX</strong></p>
+            </div>
+            <div class="card">
+                <h3>Total Fixed Supply</h3>
+                <p><strong>11,000,000,000 BRX</strong><br>Hard-capped at deployment. No additional minting possible.</p>
+            </div>
+            <div class="card">
+                <h3>Burn Mechanism</h3>
+                <p><strong>ERC20Burnable</strong><br>Supports permanent on-chain token burns to reinforce scarcity.</p>
+            </div>
+            <div class="card">
+                <h3>Security Standard</h3>
+                <p><strong>Solidity ^0.8.20</strong><br>Built on audited OpenZeppelin standard smart contract libraries.</p>
+            </div>
+        </div>
+
+        <div id="contract" class="contract-box">
+            <h3>Official Smart Contract &amp; Ownership</h3>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Official Contract Address (Update after Mainnet Deployment):</p>
+            <div class="address-display" id="contractAddr">0x3f6A4e3E74A7773b1036C0800bb5E6C1acd191EE</div>
+            <button class="btn btn-outline" onclick="copyText('contractAddr')">Copy Contract Address</button>
+
+            <p style="color: var(--text-muted); margin-top: 1.5rem;">Verified Initial Owner Wallet:</p>
+            <div class="address-display" id="ownerAddr">0x479a4F9399994C3787c6819863944bB97FEff58d</div>
+            <button class="btn btn-outline" onclick="copyText('ownerAddr')">Copy Owner Address</button>
+        </div>
+    </section>
+
+    <section id="tokenomics" class="container">
+        <h2 class="section-title">Tokenomics &amp; Allocation</h2>
+        <table class="tokenomics-table">
+            <thead>
+                <tr>
+                    <th>Allocation Category</th>
+                    <th>Percentage</th>
+                    <th>Token Amount (BRX)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Liquidity &amp; Public Trading (DEX / CEX)</td>
+                    <td>40%</td>
+                    <td>4,400,000,000 BRX</td>
+                </tr>
+                <tr>
+                    <td>Ecosystem &amp; Technical Development</td>
+                    <td>25%</td>
+                    <td>2,750,000,000 BRX</td>
+                </tr>
+                <tr>
+                    <td>Marketing &amp; Community Growth</td>
+                    <td>15%</td>
+                    <td>1,650,000,000 BRX</td>
+                </tr>
+                <tr>
+                    <td>Strategic Reserve</td>
+                    <td>10%</td>
+                    <td>1,100,000,000 BRX</td>
+                </tr>
+                <tr>
+                    <td>Founding Team &amp; Operations</td>
+                    <td>10%</td>
+                    <td>1,100,000,000 BRX</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="roadmap" class="container">
+        <h2 class="section-title">Project Roadmap</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Phase 1: Foundation (Q4 2026)</h3>
+                <p>&bull; Brand identity &amp; visual assets<br>&bull; Smart contract development (BRXToken.sol)<br>&bull; Official Whitepaper v1.0 release</p>
+            </div>
+            <div class="card">
+                <h3>Phase 2: Launch (Q1 2027)</h3>
+                <p>&bull; Mainnet contract deployment &amp; verification<br>&bull; Official website &amp; community launch<br>&bull; Initial DEX liquidity pool creation</p>
+            </div>
+            <div class="card">
+                <h3>Phase 3: Expansion (Q2 2027+)</h3>
+                <p>&bull; CoinMarketCap &amp; CoinGecko listings<br>&bull; Merchant &amp; payment gateway partnerships<br>&bull; Centralized Exchange (CEX) listings</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Disclaimer:</strong> This website and the accompanying Whitepaper are for informational purposes only and do not constitute financial or investment advice.</p>
+        <p style="margin-top: 0.8rem;">&copy; 2026 United Economic Alliance (BRX). All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function copyText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Copied to clipboard: " + text);
+            });
+        }
+    </script>
+</body>
+</html>
