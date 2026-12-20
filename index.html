@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -720,22 +721,20 @@
 
                 <div class="calc-group">
                     <label>
-                        <span>Your Receiving Wallet Address (BEP-20 / ERC-20)</span>
-                    </label>
-                    <div class="calc-input-box">
-                        <input type="text" id="buyerWalletInput" placeholder="0x... (MetaMask / Trust Wallet)" style="font-size: 0.95rem; font-weight: normal;">
-                    </div>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.8rem;">
-                    <button type="button" class="btn btn-wa" style="padding: 0.95rem; font-size: 0.95rem;" onclick="submitFiatOrder('WA')">Order via WhatsApp</button>
-                    <button type="button" class="btn btn-tg" style="padding: 0.95rem; font-size: 0.95rem;" onclick="submitFiatOrder('TG')">Order via Telegram</button>
-                </div>
-
-                <div class="fiat-note">
-                    International bank wire (USD/EUR), InstaPay / Vodafone Cash (Egypt), STC Pay / Bank Transfer (KSA), KNET (Kuwait), Alipay/WeChat (China), SBP (Russia), PIX (Brazil), and UPI (India) are processed via our verified OTC desk.
+                                      <div class="fiat-note">
+                    International bank wire (USD/EUR), InstaPay / Vodafone Cash (Egypt), STC Pay / Bank Transfer (KSA), KNET (Kuwait), Alipay/WeChat (China), SBP (Russia), PIX (Brazil), and UPI (India) are processed directly through our official BRX purchase desk.
                 </div>
             </div>
+
+            <div class="otc-divider">
+                <p style="margin-bottom: 0.8rem; color: var(--gold); font-weight: bold;">Click to Buy BRX or Contact Official Support:</p>
+                <div class="contact-buttons">
+                    <a href="https://wa.me" target="_blank" class="btn-sm btn-wa">WhatsApp</a>
+                    <a href="https://t.me" target="_blank" class="btn-sm btn-tg">Telegram</a>
+                    <a href="mailto:fakhrikaafr@gmail.com" class="btn-sm btn-mail">Official Email</a>
+                </div>
+            </div>
+        </div>
 
             <div class="otc-divider">
                 <p style="margin-bottom: 0.8rem;">Direct Official Support &amp; OTC Desk:</p>
