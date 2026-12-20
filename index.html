@@ -338,3 +338,489 @@
             padding: 1.8rem;
         }
         .card h3 {
+            color: var(--gold);
+            margin-bottom: 0.8rem;
+            font-size: 1.15rem;
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .contract-box {
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+        .address-display {
+            background: var(--bg-dark);
+            padding: 0.9rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.95rem;
+            color: var(--gold);
+            margin: 0.8rem auto;
+            max-width: 600px;
+            word-break: break-all;
+            border: 1px solid var(--border-color);
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .tokenomics-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            min-width: 600px;
+        }
+        .tokenomics-table th, .tokenomics-table td {
+            padding: 1rem 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .tokenomics-table th {
+            background: rgba(245, 176, 65, 0.12);
+            color: var(--gold);
+        }
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 2.5rem 5%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 3rem;
+        }
+        @media (max-width: 650px) {
+            header { justify-content: center; text-align: center; }
+            .hero h1 { font-size: 1.9rem; }
+            .quick-packs { grid-template-columns: repeat(2, 1fr); }
+            .presale-widget { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">BRX | United Economic Alliance</div>
+        <nav>
+            <a href="#buy">Buy BRX</a>
+            <a href="#specs">Specs</a>
+            <a href="#tokenomics">Tokenomics</a>
+            <a href="#roadmap">Roadmap</a>
+            <button id="headerWalletBtn" class="wallet-btn" onclick="connectWallet()">Connect Wallet</button>
+        </nav>
+    </header>
+
+    <section id="about" class="hero">
+        <div class="coin-showcase">
+            <img src="brx_logo_front.jpg.jpg" alt="BRX Coin Front" onerror="this.style.display='none'">
+            <img src="brx_logo_back.jpg.jpg" alt="BRX Coin Back" onerror="this.style.display='none'">
+        </div>
+        <span class="badge">BEP-20 / BNB Smart Chain • Fixed Supply</span>
+        <h1>United Economic Alliance (BRX)</h1>
+        <p>A decentralized digital asset engineered for fast, low-cost global value transfer, backed by a verified, fixed-supply smart contract with built-in deflationary burn mechanics.</p>
+        <div class="btn-group">
+            <a href="#buy" class="btn btn-primary">Buy BRX Now</a>
+            <a href="BRX_Whitepaper_v1.pdf" target="_blank" class="btn btn-outline">Download Whitepaper (PDF)</a>
+            <a href="#contract" class="btn btn-outline">Smart Contract</a>
+        </div>
+    </section>
+
+    <section id="buy" class="container">
+        <h2 class="section-title">BRX Seed Round &amp; Instant Purchase</h2>
+        <p class="section-subtitle">Calculate your allocation and purchase directly via MetaMask / Trust Wallet (BNB Smart Chain).</p>
+
+        <div class="presale-widget">
+            <div class="price-banner">
+                <span>Seed Price: <strong>1 BRX = $0.00001</strong></span>
+                <span>Network: <strong>BNB Smart Chain (BEP-20)</strong></span>
+            </div>
+
+            <div class="quick-packs">
+                <button type="button" class="pack-pill" onclick="setUsdAmount(10, this)">$10<br><small>1M BRX</small></button>
+                <button type="button" class="pack-pill active" onclick="setUsdAmount(50, this)">$50<br><small>5M BRX</small></button>
+                <button type="button" class="pack-pill" onclick="setUsdAmount(100, this)">$100<br><small>10M BRX</small></button>
+                <button type="button" class="pack-pill" onclick="setUsdAmount(500, this)">$500<br><small>50M BRX</small></button>
+            </div>
+
+            <div class="currency-tabs">
+                <button type="button" id="tabUSDT" class="curr-tab active" onclick="selectCurrency('USDT')">Pay with USDT (BEP-20)</button>
+                <button type="button" id="tabBNB" class="curr-tab" onclick="selectCurrency('BNB')">Pay with BNB</button>
+            </div>
+
+            <div class="calc-group">
+                <label>
+                    <span>You Pay (USD Value)</span>
+                    <span id="walletStatusText" style="color: var(--gold);">Wallet: Not Connected</span>
+                </label>
+                <div class="calc-input-box">
+                    <input type="number" id="usdInput" value="50" min="1" step="any" oninput="calculateBRX()">
+                    <span class="calc-unit">USD ($)</span>
+                </div>
+                <div class="crypto-estimate" id="cryptoPayText">Exact Payment: 50.00 USDT (BEP-20)</div>
+            </div>
+
+            <div class="calc-group">
+                <label>
+                    <span>You Receive</span>
+                    <span>100% Liquidity Dedicated</span>
+                </label>
+                <div class="calc-input-box">
+                    <input type="text" id="brxOutput" value="5,000,000" readonly>
+                    <span class="calc-unit">BRX</span>
+                </div>
+            </div>
+
+            <button type="button" id="mainBuyBtn" class="btn btn-primary buy-action-btn" onclick="handlePurchase()">Connect Wallet to Buy BRX</button>
+
+            <div id="txStatusBox" class="tx-status"></div>
+
+            <div class="otc-divider">
+                <p style="margin-bottom: 0.8rem;">Prefer manual OTC assistance or have a question after payment? Contact our official desk:</p>
+                <div class="contact-buttons">
+                    <a href="https://wa.me/201023176614" target="_blank" class="btn-sm btn-wa">WhatsApp</a>
+                    <a href="https://t.me/+201023176614" target="_blank" class="btn-sm btn-tg">Telegram</a>
+                    <a href="mailto:fakhrikaafr@gmail.com" class="btn-sm btn-mail">Official Email</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="specs" class="container">
+        <h2 class="section-title">Technical Specifications</h2>
+        <p class="section-subtitle">Verified on-chain parameters and smart contract architecture.</p>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Token Name &amp; Symbol</h3>
+                <p><strong>United Economic Alliance</strong><br>Ticker Symbol: <strong>BRX</strong></p>
+            </div>
+            <div class="card">
+                <h3>Total Fixed Supply</h3>
+                <p><strong>11,000,000,000 BRX</strong><br>Hard-capped at deployment. No additional minting possible.</p>
+            </div>
+            <div class="card">
+                <h3>Burn Mechanism</h3>
+                <p><strong>Burnable BEP-20</strong><br>Supports permanent on-chain token burns to reinforce scarcity.</p>
+            </div>
+            <div class="card">
+                <h3>Security Standard</h3>
+                <p><strong>Solidity ^0.8.20</strong><br>Built on audited OpenZeppelin standard smart contract libraries.</p>
+            </div>
+        </div>
+
+        <div id="contract" class="contract-box">
+            <h3>Official Smart Contract &amp; Ownership</h3>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Official BRX Token Contract Address (BEP-20):</p>
+            <div class="address-display" id="contractAddr">0x3f6A4e3E74A7773b1036C0800bb5E6C1acd191EE</div>
+            <button type="button" id="copyContractBtn" class="btn btn-outline" onclick="copyText('contractAddr', 'copyContractBtn')">Copy Contract Address</button>
+
+            <p style="color: var(--text-muted); margin-top: 1.5rem;">Verified Seed Round &amp; Liquidity Treasury Wallet:</p>
+            <div class="address-display" id="ownerAddr">0x479a4F9399994C3787c6819863944bB97FEff58d</div>
+            <button type="button" id="copyOwnerBtn" class="btn btn-outline" onclick="copyText('ownerAddr', 'copyOwnerBtn')">Copy Treasury Address</button>
+        </div>
+    </section>
+
+    <section id="tokenomics" class="container">
+        <h2 class="section-title">BRX Tokenomics &amp; Supply Allocation</h2>
+        <p class="section-subtitle">Fixed Total Supply: <strong>11,000,000,000 BRX</strong> (100% Transparent Distribution)</p>
+
+        <div class="table-wrapper">
+            <table class="tokenomics-table">
+                <thead>
+                    <tr>
+                        <th>Allocation Category</th>
+                        <th>Share</th>
+                        <th>Token Amount (BRX)</th>
+                        <th>Purpose &amp; Release</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>DEX &amp; CEX Liquidity</strong></td>
+                        <td style="color: var(--gold); font-weight: bold;">30%</td>
+                        <td>3,300,000,000 BRX</td>
+                        <td style="color: var(--text-muted);">Phased market depth &amp; trading stability</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ecosystem &amp; Partnerships</strong></td>
+                        <td style="color: var(--gold); font-weight: bold;">25%</td>
+                        <td>2,750,000,000 BRX</td>
+                        <td style="color: var(--text-muted);">Alliance utilities &amp; business expansion</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Community &amp; Airdrops</strong></td>
+                        <td style="color: var(--gold); font-weight: bold;">15%</td>
+                        <td>1,650,000,000 BRX</td>
+                        <td style="color: var(--text-muted);">Holder growth, rewards &amp; marketing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Seed Round (OTC)</strong></td>
+                        <td style="color: var(--gold); font-weight: bold;">10%</td>
+                        <td>1,100,000,000 BRX</td>
+                        <td style="color: var(--text-muted);">Early supporters funding initial liquidity</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Founders &amp; Core Team</strong></td>
+                        <td style="color: var(--gold); font-weight: bold;">10%</td>
+                        <td>1,100,000,000 BRX</td>
+                        <td style="color: var(--text-muted);">Long-term vested development allocation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Strategic Treasury</strong></td>
+                        <td style="color: var(--gold); font-weight: bold;">10%</td>
+                        <td>1,100,000,000 BRX</td>
+                        <td style="color: var(--text-muted);">Exchange listings, reserves &amp; token burns</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="roadmap" class="container">
+        <h2 class="section-title">Project Roadmap</h2>
+        <p class="section-subtitle">Milestones from contract deployment to global exchange listings.</p>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Phase 1: Foundation (Q4 2026)</h3>
+                <p>&bull; Brand identity &amp; visual assets<br>&bull; Smart contract development (BRXToken.sol)<br>&bull; Official Whitepaper v1.0 release</p>
+            </div>
+            <div class="card">
+                <h3>Phase 2: Launch (Q1 2027)</h3>
+                <p>&bull; Mainnet contract deployment &amp; verification<br>&bull; Seed round &amp; community launch<br>&bull; Initial PancakeSwap liquidity pool creation</p>
+            </div>
+            <div class="card">
+                <h3>Phase 3: Expansion (Q2 2027+)</h3>
+                <p>&bull; CoinMarketCap &amp; CoinGecko listings<br>&bull; Merchant &amp; payment gateway partnerships<br>&bull; Centralized Exchange (CEX) listings</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Official Contact:</strong> fakhrikaafr@gmail.com</p>
+        <p style="margin-top: 0.6rem;"><strong>Disclaimer:</strong> This website and the accompanying Whitepaper are for informational purposes only and do not constitute financial or investment advice. Cryptocurrency investments carry high risk.</p>
+        <p style="margin-top: 0.8rem;">&copy; 2026 United Economic Alliance (BRX). All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const BRX_PRICE_USD = 0.00001;
+        const RECEIVER_WALLET = "0x479a4F9399994C3787c6819863944bB97FEff58d";
+        const BSC_USDT_CONTRACT = "0x55d398326f99059fF775485246999027B3197955";
+        const BSC_CHAIN_ID = "0x38";
+
+        let selectedCurrency = "USDT";
+        let bnbPriceUsd = 600;
+        let userAccount = null;
+
+        async function fetchBnbPrice() {
+            try {
+                const res = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=BNBUSDT");
+                const data = await res.json();
+                if (data && data.price) {
+                    bnbPriceUsd = parseFloat(data.price);
+                    calculateBRX();
+                }
+            } catch (e) {
+                console.log("Using fallback BNB price");
+            }
+        }
+        fetchBnbPrice();
+
+        function setUsdAmount(amount, btnEl) {
+            document.getElementById("usdInput").value = amount;
+            document.querySelectorAll(".pack-pill").forEach(el => el.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+            calculateBRX();
+        }
+
+        function selectCurrency(curr) {
+            selectedCurrency = curr;
+            document.getElementById("tabUSDT").classList.toggle("active", curr === "USDT");
+            document.getElementById("tabBNB").classList.toggle("active", curr === "BNB");
+            calculateBRX();
+            updateBuyButtonLabel();
+        }
+
+        function calculateBRX() {
+            const usdVal = parseFloat(document.getElementById("usdInput").value) || 0;
+            const brxAmount = Math.floor(usdVal / BRX_PRICE_USD);
+            document.getElementById("brxOutput").value = brxAmount.toLocaleString("en-US");
+
+            if (selectedCurrency === "USDT") {
+                document.getElementById("cryptoPayText").innerText = "Exact Payment: " + usdVal.toFixed(2) + " USDT (BEP-20)";
+            } else {
+                const bnbAmount = usdVal / bnbPriceUsd;
+                document.getElementById("cryptoPayText").innerText = "Exact Payment: ≈ " + bnbAmount.toFixed(5) + " BNB (1 BNB ≈ $" + bnbPriceUsd.toFixed(0) + ")";
+            }
+            updateBuyButtonLabel();
+        }
+
+        function updateBuyButtonLabel() {
+            const btn = document.getElementById("mainBuyBtn");
+            if (!userAccount) {
+                btn.innerText = "Connect Wallet to Buy BRX";
+            } else {
+                btn.innerText = "Buy BRX Now with " + selectedCurrency;
+            }
+        }
+
+        async function switchToBSC() {
+            try {
+                await window.ethereum.request({
+                    method: "wallet_switchEthereumChain",
+                    params: [{ chainId: BSC_CHAIN_ID }]
+                });
+            } catch (switchError) {
+                if (switchError.code === 4902) {
+                    await window.ethereum.request({
+                        method: "wallet_addEthereumChain",
+                        params: [{
+                            chainId: BSC_CHAIN_ID,
+                            chainName: "BNB Smart Chain Mainnet",
+                            nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+                            rpcUrls: ["https://bsc-dataseed.binance.org/"],
+                            blockExplorerUrls: ["https://bscscan.com"]
+                        }]
+                    });
+                } else {
+                    throw switchError;
+                }
+            }
+        }
+
+        async function connectWallet() {
+            if (typeof window.ethereum === "undefined") {
+                showStatus("No Web3 wallet detected. Please open this page inside MetaMask or Trust Wallet browser.", "#f5b041");
+                return false;
+            }
+            try {
+                const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+                await switchToBSC();
+                userAccount = accounts[0];
+                const shortAddr = userAccount.slice(0, 6) + "..." + userAccount.slice(-4);
+
+                const headerBtn = document.getElementById("headerWalletBtn");
+                headerBtn.innerText = shortAddr;
+                headerBtn.classList.add("connected");
+
+                document.getElementById("walletStatusText").innerText = "Connected: " + shortAddr;
+                updateBuyButtonLabel();
+                return true;
+            } catch (err) {
+                showStatus("Wallet connection cancelled or failed: " + err.message, "#ef4444");
+                return false;
+            }
+        }
+
+        function toWeiHex(amountFloat) {
+            const weiBigInt = BigInt(Math.round(amountFloat * 1e9)) * BigInt(1e9);
+            return "0x" + weiBigInt.toString(16);
+        }
+
+        function encodeErc20Transfer(toAddress, amountFloat) {
+            const methodId = "a9059cbb";
+            const cleanAddr = toAddress.toLowerCase().replace("0x", "").padStart(64, "0");
+            const weiBigInt = BigInt(Math.round(amountFloat * 1e9)) * BigInt(1e9);
+            const hexAmount = weiBigInt.toString(16).padStart(64, "0");
+            return "0x" + methodId + cleanAddr + hexAmount;
+        }
+
+        async function handlePurchase() {
+            if (!userAccount) {
+                await connectWallet();
+                return;
+            }
+
+            const usdVal = parseFloat(document.getElementById("usdInput").value);
+            if (!usdVal || usdVal <= 0) {
+                showStatus("Please enter a valid USD amount.", "#ef4444");
+                return;
+            }
+
+            const brxAmount = Math.floor(usdVal / BRX_PRICE_USD).toLocaleString("en-US");
+
+            try {
+                await switchToBSC();
+                showStatus("Confirm the transaction in your wallet...", "#f5b041");
+
+                let txHash;
+                if (selectedCurrency === "BNB") {
+                    const bnbAmount = usdVal / bnbPriceUsd;
+                    txHash = await window.ethereum.request({
+                        method: "eth_sendTransaction",
+                        params: [{
+                            from: userAccount,
+                            to: RECEIVER_WALLET,
+                            value: toWeiHex(bnbAmount)
+                        }]
+                    });
+                } else {
+                    const dataPayload = encodeErc20Transfer(RECEIVER_WALLET, usdVal);
+                    txHash = await window.ethereum.request({
+                        method: "eth_sendTransaction",
+                        params: [{
+                            from: userAccount,
+                            to: BSC_USDT_CONTRACT,
+                            data: dataPayload
+                        }]
+                    });
+                }
+
+                const bscUrl = "https://bscscan.com/tx/" + txHash;
+                const waMsg = encodeURIComponent("Hello BRX Team, I just paid $" + usdVal + " (" + selectedCurrency + ") for " + brxAmount + " BRX.\nMy Wallet: " + userAccount + "\nTx Hash: " + bscUrl);
+                showStatus(
+                    "<strong>Payment Sent Successfully!</strong><br>Tx Hash: <a href='" + bscUrl + "' target='_blank' style='color:#f5b041;'>View on BscScan</a><br><br><a href='https://wa.me/201023176614?text=" + waMsg + "' target='_blank' class='btn-sm btn-wa' style='display:inline-block;'>Send Receipt via WhatsApp to Claim BRX</a>",
+                    "#25D366"
+                );
+            } catch (err) {
+                showStatus("Transaction failed or rejected: " + err.message, "#ef4444");
+            }
+        }
+
+        function showStatus(htmlContent, borderColor) {
+            const box = document.getElementById("txStatusBox");
+            box.style.display = "block";
+            box.style.borderColor = borderColor;
+            box.innerHTML = htmlContent;
+        }
+
+        function copyText(elementId, btnId) {
+            const text = document.getElementById(elementId).innerText;
+            const btn = document.getElementById(btnId);
+            const originalText = btn.innerText;
+
+            navigator.clipboard.writeText(text).then(() => {
+                btn.innerText = "Copied!";
+                btn.style.borderColor = "#25D366";
+                btn.style.color = "#25D366";
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.borderColor = "";
+                    btn.style.color = "";
+                }, 2000);
+            });
+        }
+
+        if (window.ethereum) {
+            window.ethereum.on("accountsChanged", (accounts) => {
+                userAccount = accounts[0] || null;
+                if (userAccount) {
+                    const shortAddr = userAccount.slice(0, 6) + "..." + userAccount.slice(-4);
+                    document.getElementById("headerWalletBtn").innerText = shortAddr;
+                    document.getElementById("walletStatusText").innerText = "Connected: " + shortAddr;
+                } else {
+                    document.getElementById("headerWalletBtn").innerText = "Connect Wallet";
+                    document.getElementById("headerWalletBtn").classList.remove("connected");
+                    document.getElementById("walletStatusText").innerText = "Wallet: Not Connected";
+                }
+                updateBuyButtonLabel();
+            });
+        }
+    </script>
+</body>
+</html>
