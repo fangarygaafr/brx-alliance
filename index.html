@@ -615,13 +615,19 @@
             <a href="#buy" class="btn btn-primary">Buy BRX Now</a>
             <a href="BRX_Whitepaper_v1.pdf" target="_blank" class="btn btn-outline">Download Whitepaper (PDF)</a>
             <a href="#contract" class="btn btn-outline">Smart Contract</a>
-                   <button type="button" onclick="addBRXToMetaMask()" class="btn" style="background-color: #f6851b; color: #ffffff; border: none;">+ Add BRX to MetaMask</button>
+             <button type="button" onclick="addBRXToMetaMask()" class="btn" style="background-color: #f6851b; color: #ffffff; border: none;">+ Add BRX to MetaMask</button>
         </div>
 
         <script>
         async function addBRXToMetaMask() {
-            if (!window.ethereum) {
-                alert("Please open this site inside the MetaMask browser or install MetaMask.");
+            const tokenAddress = '0x3f6A4e3E74A7773b1036C0800bb5E6C1acd191EE';
+            if (typeof window.ethereum === 'undefined') {
+                const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                if (isMobile) {
+                    window.location.href = "https://app.link";
+                } else {
+                    alert("MetaMask extension is not installed in this browser. Please install MetaMask or open this link inside the MetaMask mobile app.");
+                }
                 return;
             }
             try {
@@ -630,7 +636,7 @@
                     params: {
                         type: 'ERC20',
                         options: {
-                            address: '0xYOUR_BRX_CONTRACT_ADDRESS',
+                            address: tokenAddress,
                             symbol: 'BRX',
                             decimals: 18,
                             image: 'https://github.io',
@@ -638,6 +644,11 @@
                     },
                 });
             } catch (error) {
+                alert("MetaMask Notice: " + error.message);
+            }
+        }
+        </script>
+
                 console.error(error);
             }
         }
