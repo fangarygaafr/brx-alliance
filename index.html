@@ -615,29 +615,38 @@
             <a href="#buy" class="btn btn-primary">Buy BRX Now</a>
             <a href="BRX_Whitepaper_v1.pdf" target="_blank" class="btn btn-outline">Download Whitepaper (PDF)</a>
             <a href="#contract" class="btn btn-outline">Smart Contract</a>
-            <button type="button" onclick="addBRXToMetaMask()" class="btn" style="background-color: #f6851b; color: #ffffff; border: none;">+ Add BRX to MetaMask</button>
+              <button type="button" onclick="addBRXToMetaMask()" class="btn" style="background-color: #f6851b; color: #ffffff; border: none;">+ Add BRX to MetaMask</button>
         </div>
 
         <script>
         async function addBRXToMetaMask() {
             const tokenAddress = '0x3f6A4e3E74A7773b1036C0800bb5E6C1acd191EE';
             const siteDomain = 'fangarygaafr.github.io/brx-alliance';
-            if (typeof window.ethereum === 'undefined') {
+            let mmProvider = null;
+
+            if (window.ethereum && Array.isArray(window.ethereum.providers)) {
+                mmProvider = window.ethereum.providers.find(p => p.isMetaMask && !p.isBinance);
+            } else if (window.ethereum && window.ethereum.isMetaMask && !window.ethereum.isBinance) {
+                mmProvider = window.ethereum;
+            }
+
+            if (!mmProvider) {
                 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
                 if (isMobile) {
                     window.location.href = 'https://' + 'metamask.app.link/dapp/' + siteDomain + '/';
                 } else {
-                    alert("Please install MetaMask extension first.");
+                    alert("MetaMask extension was not detected in this browser. Please install or enable the MetaMask extension.");
                 }
                 return;
             }
+
             try {
-                await window.ethereum.request({ method: 'eth_requestAccounts' });
-                await window.ethereum.request({
+                await mmProvider.request({ method: 'eth_requestAccounts' });
+                await mmProvider.request({
                     method: 'wallet_switchEthereumChain',
                     params: [{ chainId: '0x38' }],
                 });
-                await window.ethereum.request({
+                await mmProvider.request({
                     method: 'wallet_watchAsset',
                     params: {
                         type: 'ERC20',
@@ -649,27 +658,11 @@
                     },
                 });
             } catch (error) {
-                if (error.code === 4902) {
-                    alert("Please switch your MetaMask network to BNB Smart Chain (BEP-20) first, then click again.");
-                } else {
-                    alert("MetaMask Notice: " + (error.message || "Please switch to BNB Smart Chain in MetaMask."));
-                }
+                alert("MetaMask Notice: " + (error.message || "Please switch to BNB Smart Chain in MetaMask."));
             }
         }
         </script>
 
-            }
-        }
-        </script>
-  
-            try {
-                await window.ethereum.request({
-                    method: 'wallet_watchAsset',
-                    params: {
-                        type: 'ERC20',
-                        options: {
-                            address: tokenAddress,
-                            symbol: 'BRX',
                             decimals: 18,
                             image: 'https://github.io',
                         },
