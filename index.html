@@ -47,6 +47,16 @@
             font-weight: bold;
             color: var(--gold);
             letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .logo img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--gold);
         }
         nav {
             display: flex;
@@ -80,24 +90,52 @@
         }
         .hero {
             text-align: center;
-            padding: 4rem 5% 3rem;
-            max-width: 900px;
+            padding: 3.5rem 5% 2.5rem;
+            max-width: 960px;
             margin: auto;
         }
-        .coin-showcase {
+        .hero-coins {
             display: flex;
             justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
+            gap: 2.5rem;
+            margin: 1.8rem auto 2.2rem;
             flex-wrap: wrap;
         }
-        .coin-showcase img {
-            width: 115px;
-            height: 115px;
-            object-fit: cover;
+        .hero-coin-card {
+            background: radial-gradient(circle at top, rgba(245, 176, 65, 0.14), rgba(19, 26, 42, 0.9));
+            border: 1.5px solid rgba(245, 176, 65, 0.45);
+            border-radius: 18px;
+            padding: 1.4rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .hero-coin-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+        .hero-coin-card img {
+            width: 220px;
+            height: 220px;
+            object-fit: contain;
             border-radius: 50%;
-            border: 2px solid var(--gold);
-            box-shadow: 0 0 20px rgba(245, 176, 65, 0.25);
+            border: 3px solid var(--gold);
+            background-color: #0b0f19;
+            box-shadow: 0 0 30px rgba(245, 176, 65, 0.35);
+            cursor: zoom-in;
+        }
+        .coin-caption {
+            margin-top: 0.9rem;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+        }
+        .coin-subcaption {
+            font-size: 0.8rem;
+            color: var(--text-muted);
         }
         .badge {
             display: inline-block;
@@ -118,7 +156,7 @@
         .hero p {
             color: var(--text-muted);
             font-size: 1.1rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
         .btn-group {
             display: flex;
@@ -175,7 +213,7 @@
             border: 2px solid var(--gold);
             border-radius: 16px;
             padding: 2.2rem;
-            max-width: 650px;
+            max-width: 680px;
             margin: auto;
             box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
         }
@@ -193,6 +231,28 @@
         }
         .price-banner span strong {
             color: var(--gold);
+        }
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-bottom: 1.4rem;
+        }
+        .mode-tab {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.85rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .mode-tab.active {
+            border-color: var(--gold);
+            color: #0b0f19;
+            background: var(--gold);
         }
         .quick-packs {
             display: grid;
@@ -219,25 +279,49 @@
         }
         .currency-tabs {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.8rem;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.7rem;
             margin-bottom: 1.2rem;
         }
         .curr-tab {
             background: var(--bg-dark);
             border: 1px solid var(--border-color);
             color: var(--text-muted);
-            padding: 0.75rem;
+            padding: 0.75rem 0.5rem;
             border-radius: 8px;
             cursor: pointer;
             font-weight: bold;
-            font-size: 0.95rem;
+            font-size: 0.88rem;
             transition: all 0.2s;
         }
         .curr-tab.active {
             border-color: var(--gold);
             color: var(--gold);
             background: rgba(245, 176, 65, 0.12);
+        }
+        .fiat-selector-box {
+            margin-bottom: 1.2rem;
+        }
+        .fiat-selector-box label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+        .fiat-select {
+            width: 100%;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            font-weight: bold;
+            outline: none;
+            cursor: pointer;
+        }
+        .fiat-select:focus {
+            border-color: var(--gold);
         }
         .calc-group {
             margin-bottom: 1.2rem;
@@ -287,7 +371,7 @@
         .buy-action-btn {
             width: 100%;
             padding: 1rem;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             border-radius: 10px;
             margin-top: 0.5rem;
         }
@@ -301,6 +385,16 @@
             display: none;
             text-align: center;
             word-break: break-all;
+        }
+        .fiat-note {
+            background: rgba(245, 176, 65, 0.08);
+            border: 1px solid rgba(245, 176, 65, 0.3);
+            border-radius: 10px;
+            padding: 0.9rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+            text-align: center;
         }
         .otc-divider {
             text-align: center;
@@ -322,6 +416,7 @@
             border-radius: 8px;
             text-decoration: none;
             font-weight: bold;
+            display: inline-block;
         }
         .btn-wa { background: #25D366; color: #fff; }
         .btn-tg { background: #0088cc; color: #fff; }
@@ -386,6 +481,81 @@
             background: rgba(245, 176, 65, 0.12);
             color: var(--gold);
         }
+        .coin-design-box {
+            text-align: center;
+            margin: 1rem auto 0;
+            padding: 2.5rem 2rem;
+            max-width: 880px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1.5px solid rgba(245, 176, 65, 0.5);
+        }
+        .coin-design-box h2 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 1.9rem;
+        }
+        .coin-design-box p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+        .coin-images-row {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .coin-images-row .coin-frame {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .coin-images-row img {
+            width: 240px;
+            height: 240px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            background-color: #0b0f19;
+            box-shadow: 0 0 28px rgba(245, 176, 65, 0.35);
+            cursor: zoom-in;
+            transition: transform 0.3s;
+        }
+        .coin-images-row img:hover {
+            transform: scale(1.04);
+        }
+        /* Lightbox Modal for full-size coin inspection */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 8, 17, 0.92);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 1.5rem;
+            cursor: zoom-out;
+        }
+        .lightbox-modal img {
+            max-width: 90vw;
+            max-height: 78vh;
+            border-radius: 50%;
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 40px rgba(245, 176, 65, 0.45);
+            background: #0b0f19;
+        }
+        .lightbox-caption {
+            margin-top: 1rem;
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
         footer {
             border-top: 1px solid var(--border-color);
             padding: 2.5rem 5%;
@@ -397,7 +567,9 @@
         @media (max-width: 650px) {
             header { justify-content: center; text-align: center; }
             .hero h1 { font-size: 1.9rem; }
+            .hero-coin-card img, .coin-images-row img { width: 195px; height: 195px; }
             .quick-packs { grid-template-columns: repeat(2, 1fr); }
+            .mode-tabs, .currency-tabs { grid-template-columns: 1fr; }
             .presale-widget { padding: 1.5rem; }
         }
     </style>
@@ -405,7 +577,10 @@
 <body>
 
     <header>
-        <div class="logo">BRX | United Economic Alliance</div>
+        <div class="logo">
+            <img src="brx_logo_front.jpg.jpg" alt="BRX" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/fangarygaafr/brx-alliance/main/brx_logo_front.jpg.jpg';">
+            <span>BRX | United Economic Alliance</span>
+        </div>
         <nav>
             <a href="#buy">Buy BRX</a>
             <a href="#specs">Specs</a>
@@ -416,13 +591,23 @@
     </header>
 
     <section id="about" class="hero">
-        <div class="coin-showcase">
-            <img src="brx_logo_front.jpg.jpg" alt="BRX Coin Front" onerror="this.style.display='none'">
-            <img src="brx_logo_back.jpg.jpg" alt="BRX Coin Back" onerror="this.style.display='none'">
-        </div>
-        <span class="badge">BEP-20 / BNB Smart Chain • Fixed Supply</span>
+        <span class="badge">Multi-Chain Crypto (BNB &amp; Ethereum) • Global &amp; BRICS Currencies</span>
         <h1>United Economic Alliance (BRX)</h1>
         <p>A decentralized digital asset engineered for fast, low-cost global value transfer, backed by a verified, fixed-supply smart contract with built-in deflationary burn mechanics.</p>
+
+        <div class="hero-coins">
+            <div class="hero-coin-card">
+                <img src="brx_logo_front.jpg.jpg" alt="BRX Coin Obverse (Front)" onclick="openLightbox(this.src, 'Official BRX Coin — Obverse (Front Face)')" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/fangarygaafr/brx-alliance/main/brx_logo_front.jpg.jpg';">
+                <span class="coin-caption">Obverse (Front Face)</span>
+                <span class="coin-subcaption">Click image to enlarge</span>
+            </div>
+            <div class="hero-coin-card">
+                <img src="brx_logo_back.jpg.jpg" alt="BRX Coin Reverse (Back)" onclick="openLightbox(this.src, 'Official BRX Coin — Reverse (Back Face)')" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/fangarygaafr/brx-alliance/main/brx_logo_back.jpg.jpg';">
+                <span class="coin-caption">Reverse (Back Face)</span>
+                <span class="coin-subcaption">Click image to enlarge</span>
+            </div>
+        </div>
+
         <div class="btn-group">
             <a href="#buy" class="btn btn-primary">Buy BRX Now</a>
             <a href="BRX_Whitepaper_v1.pdf" target="_blank" class="btn btn-outline">Download Whitepaper (PDF)</a>
@@ -431,56 +616,129 @@
     </section>
 
     <section id="buy" class="container">
-        <h2 class="section-title">BRX Seed Round &amp; Instant Purchase</h2>
-        <p class="section-subtitle">Calculate your allocation and purchase directly via MetaMask / Trust Wallet (BNB Smart Chain).</p>
+        <h2 class="section-title">BRX Seed Round &amp; Multi-Currency Purchase</h2>
+        <p class="section-subtitle">Official Rate: <strong>$1 USD = 50 BRX</strong> (<strong>1 BRX = $0.02</strong>) — Purchase with Crypto or Fiat Currencies.</p>
 
         <div class="presale-widget">
             <div class="price-banner">
-                <span>Seed Price: <strong>1 BRX = $0.00001</strong></span>
-                <span>Network: <strong>BNB Smart Chain (BEP-20)</strong></span>
+                <span>Rate: <strong>$1 = 50 BRX ($0.02 / BRX)</strong></span>
+                <span id="activeNetworkBanner">Network: <strong>BNB Smart Chain (BEP-20)</strong></span>
             </div>
 
-            <div class="quick-packs">
-                <button type="button" class="pack-pill" onclick="setUsdAmount(10, this)">$10<br><small>1M BRX</small></button>
-                <button type="button" class="pack-pill active" onclick="setUsdAmount(50, this)">$50<br><small>5M BRX</small></button>
-                <button type="button" class="pack-pill" onclick="setUsdAmount(100, this)">$100<br><small>10M BRX</small></button>
-                <button type="button" class="pack-pill" onclick="setUsdAmount(500, this)">$500<br><small>50M BRX</small></button>
+            <div class="mode-tabs">
+                <button type="button" id="modeCryptoBtn" class="mode-tab active" onclick="switchPaymentMode('CRYPTO')">Web3 Crypto (BNB / ETH / USDT)</button>
+                <button type="button" id="modeFiatBtn" class="mode-tab" onclick="switchPaymentMode('FIAT')">Fiat Currencies (USD, EUR, BRICS &amp; Gulf)</button>
             </div>
 
-            <div class="currency-tabs">
-                <button type="button" id="tabUSDT" class="curr-tab active" onclick="selectCurrency('USDT')">Pay with USDT (BEP-20)</button>
-                <button type="button" id="tabBNB" class="curr-tab" onclick="selectCurrency('BNB')">Pay with BNB</button>
-            </div>
-
-            <div class="calc-group">
-                <label>
-                    <span>You Pay (USD Value)</span>
-                    <span id="walletStatusText" style="color: var(--gold);">Wallet: Not Connected</span>
-                </label>
-                <div class="calc-input-box">
-                    <input type="number" id="usdInput" value="50" min="1" step="any" oninput="calculateBRX()">
-                    <span class="calc-unit">USD ($)</span>
+            <!-- CRYPTO PAYMENT PANEL -->
+            <div id="cryptoPanel">
+                <div class="quick-packs">
+                    <button type="button" class="pack-pill" onclick="setUsdAmount(10, this)">$10<br><small>500 BRX</small></button>
+                    <button type="button" class="pack-pill active" onclick="setUsdAmount(50, this)">$50<br><small>2,500 BRX</small></button>
+                    <button type="button" class="pack-pill" onclick="setUsdAmount(100, this)">$100<br><small>5,000 BRX</small></button>
+                    <button type="button" class="pack-pill" onclick="setUsdAmount(500, this)">$500<br><small>25,000 BRX</small></button>
                 </div>
-                <div class="crypto-estimate" id="cryptoPayText">Exact Payment: 50.00 USDT (BEP-20)</div>
+
+                <div class="currency-tabs">
+                    <button type="button" id="tabUSDT_BSC" class="curr-tab active" onclick="selectCurrency('USDT_BSC')">USDT (BEP-20 / BSC)</button>
+                    <button type="button" id="tabBNB" class="curr-tab" onclick="selectCurrency('BNB')">BNB (Smart Chain)</button>
+                    <button type="button" id="tabETH" class="curr-tab" onclick="selectCurrency('ETH')">ETH (Ethereum Mainnet)</button>
+                    <button type="button" id="tabUSDT_ETH" class="curr-tab" onclick="selectCurrency('USDT_ETH')">USDT (ERC-20 / ETH)</button>
+                </div>
+
+                <div class="calc-group">
+                    <label>
+                        <span>You Pay (USD Value)</span>
+                        <span id="walletStatusText" style="color: var(--gold);">Wallet: Not Connected</span>
+                    </label>
+                    <div class="calc-input-box">
+                        <input type="number" id="usdInput" value="50" min="1" step="any" oninput="calculateBRX()">
+                        <span class="calc-unit">USD ($)</span>
+                    </div>
+                    <div class="crypto-estimate" id="cryptoPayText">Exact Payment: 50.00 USDT (BEP-20)</div>
+                </div>
+
+                <div class="calc-group">
+                    <label>
+                        <span>You Receive ($1 = 50 BRX)</span>
+                        <span>100% Liquidity Dedicated</span>
+                    </label>
+                    <div class="calc-input-box">
+                        <input type="text" id="brxOutput" value="2,500" readonly>
+                        <span class="calc-unit">BRX</span>
+                    </div>
+                </div>
+
+                <button type="button" id="mainBuyBtn" class="btn btn-primary buy-action-btn" onclick="handlePurchase()">Connect Wallet to Buy BRX</button>
+                <div id="txStatusBox" class="tx-status"></div>
             </div>
 
-            <div class="calc-group">
-                <label>
-                    <span>You Receive</span>
-                    <span>100% Liquidity Dedicated</span>
-                </label>
-                <div class="calc-input-box">
-                    <input type="text" id="brxOutput" value="5,000,000" readonly>
-                    <span class="calc-unit">BRX</span>
+            <!-- FIAT / GLOBAL, BRICS & GULF CURRENCIES PANEL -->
+            <div id="fiatPanel" style="display: none;">
+                <div class="fiat-selector-box">
+                    <label for="fiatCurrencySelect">Select Your Currency (USD, EUR, BRICS &amp; Arab Currencies):</label>
+                    <select id="fiatCurrencySelect" class="fiat-select" onchange="onFiatCurrencyChange()">
+                        <option value="USD">🇺🇸 US Dollar (USD) - الدولار الأمريكي</option>
+                        <option value="EUR">🇪🇺 Euro (EUR) - اليورو الأوروبي</option>
+                        <option value="EGP">🇪🇬 Egyptian Pound (EGP) - الجنيه المصري</option>
+                        <option value="SAR">🇸🇦 Saudi Riyal (SAR) - الريال السعودي</option>
+                        <option value="KWD">🇰🇼 Kuwaiti Dinar (KWD) - الدينار الكويتي</option>
+                        <option value="AED">🇦🇪 UAE Dirham (AED) - الدرهم الإماراتي</option>
+                        <option value="CNY">🇨🇳 Chinese Yuan (CNY) - اليوان الصيني</option>
+                        <option value="RUB">🇷🇺 Russian Ruble (RUB) - الروبل الروسي</option>
+                        <option value="INR">🇮🇳 Indian Rupee (INR) - الروبية الهندية</option>
+                        <option value="BRL">🇧🇷 Brazilian Real (BRL) - الريال البرازيلي</option>
+                        <option value="ZAR">🇿🇦 South African Rand (ZAR) - الراند الجنوب أفريقي</option>
+                        <option value="IRR">🇮🇷 Iranian Rial (IRR) - الريال الإيراني</option>
+                        <option value="ETB">🇪🇹 Ethiopian Birr (ETB) - البير الإثيوبي</option>
+                        <option value="IDR">🇮🇩 Indonesian Rupiah (IDR) - الروبية الإندونيسية</option>
+                    </select>
+                </div>
+
+                <div class="calc-group">
+                    <label>
+                        <span>Amount in Selected Currency</span>
+                        <span id="fiatRateText" style="color: var(--gold);">1 USD = 1.00 USD</span>
+                    </label>
+                    <div class="calc-input-box">
+                        <input type="number" id="fiatAmountInput" value="50" min="1" step="any" oninput="calculateFiatBRX()">
+                        <span class="calc-unit" id="fiatUnitBadge">USD</span>
+                    </div>
+                    <div class="crypto-estimate" id="fiatUsdEquivalent">USD Equivalent: ≈ $50.00 USD</div>
+                </div>
+
+                <div class="calc-group">
+                    <label>
+                        <span>BRX Tokens You Receive</span>
+                        <span>Rate: $1 = 50 BRX ($0.02 / BRX)</span>
+                    </label>
+                    <div class="calc-input-box">
+                        <input type="text" id="fiatBrxOutput" value="2,500" readonly>
+                        <span class="calc-unit">BRX</span>
+                    </div>
+                </div>
+
+                <div class="calc-group">
+                    <label>
+                        <span>Your Receiving Wallet Address (BEP-20 / ERC-20)</span>
+                    </label>
+                    <div class="calc-input-box">
+                        <input type="text" id="buyerWalletInput" placeholder="0x... (MetaMask / Trust Wallet)" style="font-size: 0.95rem; font-weight: normal;">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.8rem;">
+                    <button type="button" class="btn btn-wa" style="padding: 0.95rem; font-size: 0.95rem;" onclick="submitFiatOrder('WA')">Order via WhatsApp</button>
+                    <button type="button" class="btn btn-tg" style="padding: 0.95rem; font-size: 0.95rem;" onclick="submitFiatOrder('TG')">Order via Telegram</button>
+                </div>
+
+                <div class="fiat-note">
+                    International bank wire (USD/EUR), InstaPay / Vodafone Cash (Egypt), STC Pay / Bank Transfer (KSA), KNET (Kuwait), Alipay/WeChat (China), SBP (Russia), PIX (Brazil), and UPI (India) are processed via our verified OTC desk.
                 </div>
             </div>
-
-            <button type="button" id="mainBuyBtn" class="btn btn-primary buy-action-btn" onclick="handlePurchase()">Connect Wallet to Buy BRX</button>
-
-            <div id="txStatusBox" class="tx-status"></div>
 
             <div class="otc-divider">
-                <p style="margin-bottom: 0.8rem;">Prefer manual OTC assistance or have a question after payment? Contact our official desk:</p>
+                <p style="margin-bottom: 0.8rem;">Direct Official Support &amp; OTC Desk:</p>
                 <div class="contact-buttons">
                     <a href="https://wa.me/201023176614" target="_blank" class="btn-sm btn-wa">WhatsApp</a>
                     <a href="https://t.me/+201023176614" target="_blank" class="btn-sm btn-tg">Telegram</a>
@@ -504,22 +762,22 @@
                 <p><strong>11,000,000,000 BRX</strong><br>Hard-capped at deployment. No additional minting possible.</p>
             </div>
             <div class="card">
-                <h3>Burn Mechanism</h3>
-                <p><strong>Burnable BEP-20</strong><br>Supports permanent on-chain token burns to reinforce scarcity.</p>
+                <h3>Seed Round Rate</h3>
+                <p><strong>$1 USD = 50 BRX</strong><br>Fixed Seed Price: <strong>$0.02 per BRX</strong>.</p>
             </div>
             <div class="card">
                 <h3>Security Standard</h3>
-                <p><strong>Solidity ^0.8.20</strong><br>Built on audited OpenZeppelin standard smart contract libraries.</p>
+                <p><strong>Solidity ^0.8.20 (Burnable)</strong><br>Built on audited OpenZeppelin standard smart contract libraries.</p>
             </div>
         </div>
 
         <div id="contract" class="contract-box">
             <h3>Official Smart Contract &amp; Ownership</h3>
-            <p style="color: var(--text-muted); margin-top: 0.5rem;">Official BRX Token Contract Address (BEP-20):</p>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Official BRX Token Contract Address:</p>
             <div class="address-display" id="contractAddr">0x3f6A4e3E74A7773b1036C0800bb5E6C1acd191EE</div>
             <button type="button" id="copyContractBtn" class="btn btn-outline" onclick="copyText('contractAddr', 'copyContractBtn')">Copy Contract Address</button>
 
-            <p style="color: var(--text-muted); margin-top: 1.5rem;">Verified Seed Round &amp; Liquidity Treasury Wallet:</p>
+            <p style="color: var(--text-muted); margin-top: 1.5rem;">Verified Seed Round &amp; Liquidity Treasury Wallet (BSC &amp; ETH):</p>
             <div class="address-display" id="ownerAddr">0x479a4F9399994C3787c6819863944bB97FEff58d</div>
             <button type="button" id="copyOwnerBtn" class="btn btn-outline" onclick="copyText('ownerAddr', 'copyOwnerBtn')">Copy Treasury Address</button>
         </div>
@@ -592,7 +850,7 @@
             </div>
             <div class="card">
                 <h3>Phase 2: Launch (Q1 2027)</h3>
-                <p>&bull; Mainnet contract deployment &amp; verification<br>&bull; Seed round &amp; community launch<br>&bull; Initial PancakeSwap liquidity pool creation</p>
+                <p>&bull; Mainnet contract deployment &amp; verification<br>&bull; Seed round &amp; community launch<br>&bull; Initial DEX liquidity pool creation</p>
             </div>
             <div class="card">
                 <h3>Phase 3: Expansion (Q2 2027+)</h3>
@@ -601,6 +859,30 @@
         </div>
     </section>
 
+    <section class="container">
+        <div class="coin-design-box">
+            <h2>Official BRX Coin Design &amp; Whitepaper</h2>
+            <p>Click either side of the BRX commemorative coin to view in full screen resolution.</p>
+            <div class="coin-images-row">
+                <div class="coin-frame">
+                    <img src="brx_logo_front.jpg.jpg" alt="BRX Coin Front" onclick="openLightbox(this.src, 'Official BRX Coin — Obverse (Front Face)')" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/fangarygaafr/brx-alliance/main/brx_logo_front.jpg.jpg';">
+                    <span class="coin-caption">Front Side (Obverse)</span>
+                </div>
+                <div class="coin-frame">
+                    <img src="brx_logo_back.jpg.jpg" alt="BRX Coin Back" onclick="openLightbox(this.src, 'Official BRX Coin — Reverse (Back Face)')" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/fangarygaafr/brx-alliance/main/brx_logo_back.jpg.jpg';">
+                    <span class="coin-caption">Back Side (Reverse)</span>
+                </div>
+            </div>
+            <a href="BRX_Whitepaper_v1.pdf" target="_blank" class="btn btn-primary">Download Official Whitepaper (PDF)</a>
+        </div>
+    </section>
+
+    <!-- Fullscreen Coin Lightbox -->
+    <div id="coinLightbox" class="lightbox-modal" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="BRX Coin Full View">
+        <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+
     <footer>
         <p><strong>Official Contact:</strong> fakhrikaafr@gmail.com</p>
         <p style="margin-top: 0.6rem;"><strong>Disclaimer:</strong> This website and the accompanying Whitepaper are for informational purposes only and do not constitute financial or investment advice. Cryptocurrency investments carry high risk.</p>
@@ -608,28 +890,130 @@
     </footer>
 
     <script>
-        const BRX_PRICE_USD = 0.00001;
-        const RECEIVER_WALLET = "0x479a4F9399994C3787c6819863944bB97FEff58d";
-        const BSC_USDT_CONTRACT = "0x55d398326f99059fF775485246999027B3197955";
-        const BSC_CHAIN_ID = "0x38";
+        function openLightbox(src, caption) {
+            document.getElementById("lightboxImg").src = src;
+            document.getElementById("lightboxCaption").innerText = caption + " (Click anywhere to close)";
+            document.getElementById("coinLightbox").style.display = "flex";
+        }
 
-        let selectedCurrency = "USDT";
+        function closeLightbox() {
+            document.getElementById("coinLightbox").style.display = "none";
+        }
+
+        const BRX_PER_USD = 50;
+        const BRX_PRICE_USD = 0.02;
+        const RECEIVER_WALLET = "0x479a4F9399994C3787c6819863944bB97FEff58d";
+
+        const BSC_CHAIN_ID = "0x38";
+        const ETH_CHAIN_ID = "0x1";
+        const BSC_USDT_CONTRACT = "0x55d398326f99059fF775485246999027B3197955";
+        const ETH_USDT_CONTRACT = "0xdAC17F958D2ee523a2206206994597C13D831ec7";
+
+        let selectedCurrency = "USDT_BSC";
         let bnbPriceUsd = 600;
+        let ethPriceUsd = 3200;
         let userAccount = null;
 
-        async function fetchBnbPrice() {
+        const fiatRates = {
+            USD: { rate: 1.00, defaultAmt: 50, name: "US Dollar (USD)" },
+            EUR: { rate: 0.95, defaultAmt: 50, name: "Euro (EUR)" },
+            EGP: { rate: 49.50, defaultAmt: 1000, name: "Egyptian Pound (EGP)" },
+            SAR: { rate: 3.75, defaultAmt: 200, name: "Saudi Riyal (SAR)" },
+            KWD: { rate: 0.307, defaultAmt: 15, name: "Kuwaiti Dinar (KWD)" },
+            AED: { rate: 3.6725, defaultAmt: 200, name: "UAE Dirham (AED)" },
+            CNY: { rate: 7.25, defaultAmt: 350, name: "Chinese Yuan (CNY)" },
+            RUB: { rate: 98.00, defaultAmt: 5000, name: "Russian Ruble (RUB)" },
+            INR: { rate: 84.50, defaultAmt: 4000, name: "Indian Rupee (INR)" },
+            BRL: { rate: 5.80, defaultAmt: 300, name: "Brazilian Real (BRL)" },
+            ZAR: { rate: 18.10, defaultAmt: 900, name: "South African Rand (ZAR)" },
+            IRR: { rate: 42000, defaultAmt: 2000000, name: "Iranian Rial (IRR)" },
+            ETB: { rate: 125.00, defaultAmt: 6000, name: "Ethiopian Birr (ETB)" },
+            IDR: { rate: 15900, defaultAmt: 800000, name: "Indonesian Rupiah (IDR)" }
+        };
+
+        async function fetchLiveRates() {
             try {
-                const res = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=BNBUSDT");
-                const data = await res.json();
-                if (data && data.price) {
-                    bnbPriceUsd = parseFloat(data.price);
-                    calculateBRX();
+                const bnbRes = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=BNBUSDT");
+                const bnbData = await bnbRes.json();
+                if (bnbData && bnbData.price) {
+                    bnbPriceUsd = parseFloat(bnbData.price);
                 }
-            } catch (e) {
-                console.log("Using fallback BNB price");
+            } catch (e) {}
+
+            try {
+                const ethRes = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT");
+                const ethData = await ethRes.json();
+                if (ethData && ethData.price) {
+                    ethPriceUsd = parseFloat(ethData.price);
+                }
+            } catch (e) {}
+
+            calculateBRX();
+
+            try {
+                const fxRes = await fetch("https://open.er-api.com/v6/latest/USD");
+                const fxData = await fxRes.json();
+                if (fxData && fxData.rates) {
+                    Object.keys(fiatRates).forEach(code => {
+                        if (fxData.rates[code]) {
+                            fiatRates[code].rate = fxData.rates[code];
+                        }
+                    });
+                    calculateFiatBRX();
+                }
+            } catch (e) {}
+        }
+        fetchLiveRates();
+
+        function switchPaymentMode(mode) {
+            const isCrypto = mode === "CRYPTO";
+            document.getElementById("cryptoPanel").style.display = isCrypto ? "block" : "none";
+            document.getElementById("fiatPanel").style.display = isCrypto ? "none" : "block";
+            document.getElementById("modeCryptoBtn").classList.toggle("active", isCrypto);
+            document.getElementById("modeFiatBtn").classList.toggle("active", !isCrypto);
+            if (!isCrypto) calculateFiatBRX();
+        }
+
+        function onFiatCurrencyChange() {
+            const code = document.getElementById("fiatCurrencySelect").value;
+            document.getElementById("fiatAmountInput").value = fiatRates[code].defaultAmt;
+            document.getElementById("fiatUnitBadge").innerText = code;
+            calculateFiatBRX();
+        }
+
+        function calculateFiatBRX() {
+            const code = document.getElementById("fiatCurrencySelect").value;
+            const rate = fiatRates[code].rate;
+            const localAmt = parseFloat(document.getElementById("fiatAmountInput").value) || 0;
+            const usdEq = localAmt / rate;
+            const brxTokens = Math.floor(usdEq * BRX_PER_USD);
+
+            document.getElementById("fiatRateText").innerText = "1 USD ≈ " + rate.toLocaleString("en-US", { maximumFractionDigits: 3 }) + " " + code;
+            document.getElementById("fiatUsdEquivalent").innerText = "USD Equivalent: ≈ $" + usdEq.toFixed(2) + " USD";
+            document.getElementById("fiatBrxOutput").value = brxTokens.toLocaleString("en-US");
+        }
+
+        function submitFiatOrder(channel) {
+            const code = document.getElementById("fiatCurrencySelect").value;
+            const info = fiatRates[code];
+            const localAmt = parseFloat(document.getElementById("fiatAmountInput").value) || 0;
+            if (localAmt <= 0) {
+                alert("Please enter a valid amount.");
+                return;
+            }
+            const usdEq = (localAmt / info.rate).toFixed(2);
+            const brxTokens = document.getElementById("fiatBrxOutput").value;
+            const buyerWallet = document.getElementById("buyerWalletInput").value.trim() || "Will provide in chat";
+
+            const msg = `Hello BRX Alliance Team,\nI want to buy BRX using Fiat Currency ($1 = 50 BRX):\n• Currency: ${info.name}\n• Amount: ${localAmt.toLocaleString("en-US")} ${code} (≈ $${usdEq} USD)\n• BRX Allocation: ${brxTokens} BRX\n• Receiving Wallet: ${buyerWallet}\nPlease send payment details.`;
+            const encoded = encodeURIComponent(msg);
+
+            if (channel === "WA") {
+                window.open("https://wa.me/201023176614?text=" + encoded, "_blank");
+            } else {
+                window.open("https://t.me/+201023176614?text=" + encoded, "_blank");
             }
         }
-        fetchBnbPrice();
 
         function setUsdAmount(amount, btnEl) {
             document.getElementById("usdInput").value = amount;
@@ -640,43 +1024,66 @@
 
         function selectCurrency(curr) {
             selectedCurrency = curr;
-            document.getElementById("tabUSDT").classList.toggle("active", curr === "USDT");
-            document.getElementById("tabBNB").classList.toggle("active", curr === "BNB");
+            ["USDT_BSC", "BNB", "ETH", "USDT_ETH"].forEach(id => {
+                document.getElementById("tab" + id).classList.toggle("active", id === curr);
+            });
+
+            const netBanner = document.getElementById("activeNetworkBanner");
+            if (curr === "ETH" || curr === "USDT_ETH") {
+                netBanner.innerHTML = 'Network: <strong>Ethereum Mainnet (ERC-20)</strong>';
+            } else {
+                netBanner.innerHTML = 'Network: <strong>BNB Smart Chain (BEP-20)</strong>';
+            }
+
             calculateBRX();
             updateBuyButtonLabel();
         }
 
         function calculateBRX() {
             const usdVal = parseFloat(document.getElementById("usdInput").value) || 0;
-            const brxAmount = Math.floor(usdVal / BRX_PRICE_USD);
+            const brxAmount = Math.floor(usdVal * BRX_PER_USD);
             document.getElementById("brxOutput").value = brxAmount.toLocaleString("en-US");
 
-            if (selectedCurrency === "USDT") {
+            if (selectedCurrency === "USDT_BSC") {
                 document.getElementById("cryptoPayText").innerText = "Exact Payment: " + usdVal.toFixed(2) + " USDT (BEP-20)";
-            } else {
+            } else if (selectedCurrency === "USDT_ETH") {
+                document.getElementById("cryptoPayText").innerText = "Exact Payment: " + usdVal.toFixed(2) + " USDT (ERC-20)";
+            } else if (selectedCurrency === "BNB") {
                 const bnbAmount = usdVal / bnbPriceUsd;
                 document.getElementById("cryptoPayText").innerText = "Exact Payment: ≈ " + bnbAmount.toFixed(5) + " BNB (1 BNB ≈ $" + bnbPriceUsd.toFixed(0) + ")";
+            } else if (selectedCurrency === "ETH") {
+                const ethAmount = usdVal / ethPriceUsd;
+                document.getElementById("cryptoPayText").innerText = "Exact Payment: ≈ " + ethAmount.toFixed(5) + " ETH (1 ETH ≈ $" + ethPriceUsd.toFixed(0) + ")";
             }
             updateBuyButtonLabel();
         }
 
         function updateBuyButtonLabel() {
             const btn = document.getElementById("mainBuyBtn");
+            const labels = {
+                USDT_BSC: "USDT (BEP-20)",
+                BNB: "BNB",
+                ETH: "ETH (Ethereum)",
+                USDT_ETH: "USDT (ERC-20)"
+            };
             if (!userAccount) {
                 btn.innerText = "Connect Wallet to Buy BRX";
             } else {
-                btn.innerText = "Buy BRX Now with " + selectedCurrency;
+                btn.innerText = "Buy BRX Now with " + labels[selectedCurrency];
             }
         }
 
-        async function switchToBSC() {
+        async function switchToTargetNetwork() {
+            const isEthNet = (selectedCurrency === "ETH" || selectedCurrency === "USDT_ETH");
+            const targetChainId = isEthNet ? ETH_CHAIN_ID : BSC_CHAIN_ID;
+
             try {
                 await window.ethereum.request({
                     method: "wallet_switchEthereumChain",
-                    params: [{ chainId: BSC_CHAIN_ID }]
+                    params: [{ chainId: targetChainId }]
                 });
             } catch (switchError) {
-                if (switchError.code === 4902) {
+                if (switchError.code === 4902 && !isEthNet) {
                     await window.ethereum.request({
                         method: "wallet_addEthereumChain",
                         params: [{
@@ -700,7 +1107,7 @@
             }
             try {
                 const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
-                await switchToBSC();
+                await switchToTargetNetwork();
                 userAccount = accounts[0];
                 const shortAddr = userAccount.slice(0, 6) + "..." + userAccount.slice(-4);
 
@@ -709,6 +1116,7 @@
                 headerBtn.classList.add("connected");
 
                 document.getElementById("walletStatusText").innerText = "Connected: " + shortAddr;
+                document.getElementById("buyerWalletInput").value = userAccount;
                 updateBuyButtonLabel();
                 return true;
             } catch (err) {
@@ -722,11 +1130,16 @@
             return "0x" + weiBigInt.toString(16);
         }
 
-        function encodeErc20Transfer(toAddress, amountFloat) {
+        function encodeErc20Transfer(toAddress, amountFloat, decimals) {
             const methodId = "a9059cbb";
             const cleanAddr = toAddress.toLowerCase().replace("0x", "").padStart(64, "0");
-            const weiBigInt = BigInt(Math.round(amountFloat * 1e9)) * BigInt(1e9);
-            const hexAmount = weiBigInt.toString(16).padStart(64, "0");
+            let tokenUnits;
+            if (decimals === 6) {
+                tokenUnits = BigInt(Math.round(amountFloat * 1e6));
+            } else {
+                tokenUnits = BigInt(Math.round(amountFloat * 1e9)) * BigInt(1e9);
+            }
+            const hexAmount = tokenUnits.toString(16).padStart(64, "0");
             return "0x" + methodId + cleanAddr + hexAmount;
         }
 
@@ -742,10 +1155,11 @@
                 return;
             }
 
-            const brxAmount = Math.floor(usdVal / BRX_PRICE_USD).toLocaleString("en-US");
+            const brxAmount = Math.floor(usdVal * BRX_PER_USD).toLocaleString("en-US");
+            const isEthNet = (selectedCurrency === "ETH" || selectedCurrency === "USDT_ETH");
 
             try {
-                await switchToBSC();
+                await switchToTargetNetwork();
                 showStatus("Confirm the transaction in your wallet...", "#f5b041");
 
                 let txHash;
@@ -759,8 +1173,18 @@
                             value: toWeiHex(bnbAmount)
                         }]
                     });
-                } else {
-                    const dataPayload = encodeErc20Transfer(RECEIVER_WALLET, usdVal);
+                } else if (selectedCurrency === "ETH") {
+                    const ethAmount = usdVal / ethPriceUsd;
+                    txHash = await window.ethereum.request({
+                        method: "eth_sendTransaction",
+                        params: [{
+                            from: userAccount,
+                            to: RECEIVER_WALLET,
+                            value: toWeiHex(ethAmount)
+                        }]
+                    });
+                } else if (selectedCurrency === "USDT_BSC") {
+                    const dataPayload = encodeErc20Transfer(RECEIVER_WALLET, usdVal, 18);
                     txHash = await window.ethereum.request({
                         method: "eth_sendTransaction",
                         params: [{
@@ -769,12 +1193,25 @@
                             data: dataPayload
                         }]
                     });
+                } else if (selectedCurrency === "USDT_ETH") {
+                    const dataPayload = encodeErc20Transfer(RECEIVER_WALLET, usdVal, 6);
+                    txHash = await window.ethereum.request({
+                        method: "eth_sendTransaction",
+                        params: [{
+                            from: userAccount,
+                            to: ETH_USDT_CONTRACT,
+                            data: dataPayload
+                        }]
+                    });
                 }
 
-                const bscUrl = "https://bscscan.com/tx/" + txHash;
-                const waMsg = encodeURIComponent("Hello BRX Team, I just paid $" + usdVal + " (" + selectedCurrency + ") for " + brxAmount + " BRX.\nMy Wallet: " + userAccount + "\nTx Hash: " + bscUrl);
+                const explorerBase = isEthNet ? "https://etherscan.io/tx/" : "https://bscscan.com/tx/";
+                const explorerName = isEthNet ? "Etherscan" : "BscScan";
+                const explorerUrl = explorerBase + txHash;
+
+                const waMsg = encodeURIComponent("Hello BRX Team, I just paid $" + usdVal + " (" + selectedCurrency + ") for " + brxAmount + " BRX ($1 = 50 BRX).\nMy Wallet: " + userAccount + "\nTx Hash: " + explorerUrl);
                 showStatus(
-                    "<strong>Payment Sent Successfully!</strong><br>Tx Hash: <a href='" + bscUrl + "' target='_blank' style='color:#f5b041;'>View on BscScan</a><br><br><a href='https://wa.me/201023176614?text=" + waMsg + "' target='_blank' class='btn-sm btn-wa' style='display:inline-block;'>Send Receipt via WhatsApp to Claim BRX</a>",
+                    "<strong>Payment Sent Successfully!</strong><br>Tx Hash: <a href='" + explorerUrl + "' target='_blank' style='color:#f5b041;'>View on " + explorerName + "</a><br><br><a href='https://wa.me/201023176614?text=" + waMsg + "' target='_blank' class='btn-sm btn-wa'>Send Receipt via WhatsApp to Claim BRX</a>",
                     "#25D366"
                 );
             } catch (err) {
@@ -813,6 +1250,7 @@
                     const shortAddr = userAccount.slice(0, 6) + "..." + userAccount.slice(-4);
                     document.getElementById("headerWalletBtn").innerText = shortAddr;
                     document.getElementById("walletStatusText").innerText = "Connected: " + shortAddr;
+                    document.getElementById("buyerWalletInput").value = userAccount;
                 } else {
                     document.getElementById("headerWalletBtn").innerText = "Connect Wallet";
                     document.getElementById("headerWalletBtn").classList.remove("connected");
