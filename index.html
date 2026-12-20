@@ -615,16 +615,19 @@
             <a href="#buy" class="btn btn-primary">Buy BRX Now</a>
             <a href="BRX_Whitepaper_v1.pdf" target="_blank" class="btn btn-outline">Download Whitepaper (PDF)</a>
             <a href="#contract" class="btn btn-outline">Smart Contract</a>
-                               <button type="button" onclick="addBRXToMetaMask()" class="btn" style="background-color: #f6851b; color: #ffffff; border: none;">+ Add BRX to MetaMask</button>
+                                       <button type="button" onclick="addBRXToMetaMask()" class="btn" style="background-color: #f6851b; color: #ffffff; border: none;">+ Add BRX to MetaMask</button>
         </div>
 
         <script>
         async function addBRXToMetaMask() {
             const tokenAddress = '0x3f6A4e3E74A7773b1036C0800bb5E6C1acd191EE';
+            const siteDomain = 'fangarygaafr.github.io/brx-alliance';
+            const logoUrl = 'https://' + siteDomain + '/brx_logo_front.jpg.jpg';
+            const rpcUrl = 'https://' + 'bsc-dataseed.binance.org/';
             if (typeof window.ethereum === 'undefined') {
                 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
                 if (isMobile) {
-                    window.location.href = "https://app.link";
+                    window.location.href = 'https://' + 'metamask.app.link/dapp/' + siteDomain + '/';
                 } else {
                     alert("MetaMask extension is not installed in this browser.");
                 }
@@ -643,8 +646,8 @@
                             chainId: '0x38',
                             chainName: 'BNB Smart Chain',
                             nativeCurrency: { name: 'BNB', symbol: 'BNB', decimals: 18 },
-                            rpcUrls: ['https://binance.org'],
-                            blockExplorerUrls: ['https://bscscan.com']
+                            rpcUrls: [rpcUrl],
+                            blockExplorerUrls: ['https://' + 'bscscan.com']
                         }]
                     });
                 }
@@ -658,12 +661,16 @@
                             address: tokenAddress,
                             symbol: 'BRX',
                             decimals: 18,
-                            image: 'https://github.io',
+                            image: logoUrl,
                         },
                     },
                 });
             } catch (error) {
                 alert("MetaMask Notice: " + error.message);
+            }
+        }
+        </script>
+             alert("MetaMask Notice: " + error.message);
             }
         }
         </script>
